@@ -50,7 +50,7 @@ function stageShot(name) {
     p.item = 'chili';
     p.coins = 12;
     p.lap = 2;
-    const ahead = [[5200, -0.42], [7900, 0.45]];
+    const ahead = [[2850, -0.45], [5050, 0.48]];
     const behind = [[-4200, 0.5], [-7800, -0.5], [-12500, 0.2], [-19000, -0.3], [26000, 0.1]];
     s.karts.slice(1).forEach((kart, i) => {
       const spot = i < ahead.length ? ahead[i] : behind[i - ahead.length];
@@ -87,6 +87,11 @@ function stageShot(name) {
       dist: ((p.dist - 2100) % TRACK_LEN + TRACK_LEN) % TRACK_LEN,
       x: 0.15, owner: 0, ttl: 20, armT: 0,
     });
+    // A rival's slick waiting on the racing line ahead.
+    s.slicks.push({
+      dist: ((p.dist + 2150) % TRACK_LEN + TRACK_LEN) % TRACK_LEN,
+      x: -0.64, owner: 1, ttl: 20, armT: 0,
+    });
     const spots = [[4600, -0.45], [8600, 0.3], [-3600, -0.55], [-8200, 0.45],
       [-15000, -0.2], [24000, 0], [-24000, 0.3]];
     s.karts.slice(1).forEach((kart, i) => {
@@ -97,6 +102,11 @@ function stageShot(name) {
     });
     s.bestLap = 69.8;
     stepRace(s, {}, 0.0001);
+    s.popups.length = 0;
+    s.events.length = 0;
+    p.boostT = 0;
+    s.message = 'FINAL LAP!';
+    s.messageT = 1.5;
     p.drifting = true;
     p.driftCharge = 1.08;
     p.shieldT = 6.4;
@@ -105,7 +115,7 @@ function stageShot(name) {
   } else if (name === 'finish') {
     s.phase = 'finished';
     s.time = 132.4;
-    p.dist = TRACK_LEN * 3 - 2400;
+    p.dist = TRACK_LEN * 3 - 5400;
     p.x = 0;
     p.speed = 11800;
     p.boostT = 1.6;

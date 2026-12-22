@@ -59,7 +59,7 @@ function buildPickups() {
   const boxes = [];
   const coins = [];
   const n = SEGMENTS.length;
-  for (let seg = 80; seg < n; seg += 140) {
+  for (let seg = 80; seg < n; seg += 230) {
     for (const x of [-0.55, 0, 0.55]) {
       boxes.push({ dist: seg * SEG_LEN, x, taken: false, respawnT: 0, spin: hash01(seg) * 6.28 });
     }
@@ -82,15 +82,17 @@ function buildPickups() {
 export function createRace(seed = 7) {
   const rng = mulberry32(seed);
   const karts = ROSTER.map((r, i) => {
-    // Grid: two columns behind the line, player last on the left.
-    const row = i === 0 ? 3 : Math.floor((i - 1) / 2);
-    const col = i === 0 ? -0.42 : ((i - 1) % 2 === 0 ? -0.42 : 0.42);
-    const extra = i === 7 ? 0 : 0; // FUFU shares the player's row
+    // Grid: two columns behind the line, player last on the left,
+    // FUFU alongside on the right of the back row.
+    const SLOTS = [[3, -0.55], [0, -0.55], [0, 0.55], [1, -0.55],
+      [1, 0.55], [2, -0.55], [2, 0.55], [3, 0.55]];
+    const [row, col] = SLOTS[i];
+    const extra = 0;
     return {
       id: i,
       ...r,
       isPlayer: i === 0,
-      dist: -1900 - row * 1500 - (i === 0 ? 60 : 0) - extra,
+      dist: -1750 - row * 1350 - (i === 0 ? 60 : 0) - extra,
       x: col,
       speed: 0,
       steerVis: 0,

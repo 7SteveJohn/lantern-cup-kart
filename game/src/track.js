@@ -118,38 +118,33 @@ export function curveAhead(dist, lookahead = 2400) {
   return sum / weight;
 }
 
-// Top-down outline for the minimap: integrate the segment curves into a
-// heading, walk the loop, then spread the closure error evenly so the
-// outline joins up. Returns one {x, y} per segment, normalised to 0..1.
+// Top-down outline for the minimap: a hand-laid closed spline echoing the
+// course shape (start straight, ferris hairpin, tea-house esses), sampled
+// once per segment so a kart's segment index maps straight onto it.
+const MAP_POINTS = [
+  [0.70, 0.88], [0.79, 0.66], [0.70, 0.47], [0.83, 0.30], [0.68, 0.13],
+  [0.46, 0.20], [0.33, 0.08], [0.15, 0.20], [0.24, 0.38], [0.10, 0.56],
+  [0.22, 0.73], [0.42, 0.66], [0.50, 0.85],
+];
 export function minimapOutline() {
-  const totalCurve = SEGMENTS.reduce((s, seg) => s + seg.curve, 0);
-  const turnPerCurve = (Math.PI * 2) / Math.max(1, totalCurve);
-  let heading = -Math.PI / 2;
-  let x = 0;
-  let y = 0;
   const pts = [];
-  for (const seg of SEGMENTS) {
-    pts.push({ x, y });
-    heading += seg.curve * turnPerCurve;
-    x += Math.cos(heading);
-    y += Math.sin(heading);
+  const n = MAP_POINTS.length;
+  const per = Math.ceil(SEGMENTS.length / n);
+  for (let i = 0; i < n; i++) {
+    const p0 = MAP_POINTS[(i - 1 + n) % n];
+    const p1 = MAP_POINTS[i];
+    const p2 = MAP_POINTS[(i + 1) % n];
+    const p3 = MAP_POINTS[(i + 2) % n];
+    for (let j = 0; j < per; j++) {
+      const t = j / per;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const catmull = (a, b, c, d) => 0.5 * ((2 * b) + (-a + c) * t
+        + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      pts.push({ x: catmull(p0[0], p1[0], p2[0], p3[0]), y: catmull(p0[1], p1[1], p2[1], p3[1]) });
+    }
   }
-  // Closure correction: pull the end point back to the start.
-  for (let i = 0; i < pts.length; i++) {
-    const t = i / pts.length;
-    pts[i].x -= x * t;
-    pts[i].y -= y * t;
-  }
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const p of pts) {
-    minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
-    minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
-  }
-  const span = Math.max(maxX - minX, maxY - minY) || 1;
-  return pts.map((p) => ({
-    x: 0.5 + (p.x - (minX + maxX) / 2) / span,
-    y: 0.5 + (p.y - (minY + maxY) / 2) / span,
-  }));
+  return pts.slice(0, SEGMENTS.length);
 }
 
 // Deterministic hash for roadside decoration placement (stalls, lanterns).
