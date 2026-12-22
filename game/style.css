@@ -1,0 +1,38 @@
+/* LANTERN CUP page shell: deep indigo night, the canvas letterboxed centre. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(120% 90% at 50% 0%, #2a1a5e 0%, #120e33 55%, #0a0724 100%);
+  font-family: "Arial Black", Arial, sans-serif;
+  color: #fff3d6;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+#game {
+  width: min(1280px, 100%);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 14px;
+  border: 3px solid rgba(255, 210, 62, 0.55);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 44px rgba(230, 59, 46, 0.28);
+  background: #120e33;
+}
+
+#hint {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 243, 214, 0.72);
+  text-align: center;
+}
