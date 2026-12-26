@@ -1,8 +1,5 @@
 # lantern-cup-kart
 
-[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/7SteveJohn/lantern-cup-kart/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/7SteveJohn/lantern-cup-kart/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
 
 **LANTERN CUP: Night Market Kart** — a pseudo-3D kart racer through a lantern-lit night market. Three laps, eight karts on the grid, glowing food stalls, lantern arches, a paifang gate and a ferris wheel, all hand-drawn in Canvas 2D with no libraries, no images and no network requests. Race seven AI rivals (MIMI, BAO, TANG, MEI, KAI, NANA and FUFU), drift the ferris-wheel hairpin to charge a mini-boost, and grab the glowing item boxes for a chili boost, a pearl shield, a squid-ink slick or a coin magnet.
 
@@ -43,11 +40,7 @@ Then open http://localhost:8080 in a desktop browser. (Any static file server po
 npm test          # headless race simulation: full 3 laps, all items, pause
 npm run shots     # recapture the four screenshots (headless Chromium, CDP)
 npm run drive     # scripted browser drive-through
-MAKEFUN_OUTPUT_DIR=out node main.ts   # build the hand-in dossier into out/
 ```
 
 The race logic (`game/src/logic.js` + `game/src/track.js`) is pure and DOM-free, so the whole race simulates in Node; `game/src/render.js` draws the pseudo-3D road, karts, stalls and HUD; `game/src/audio.js` synthesises engine and effects with WebAudio. Staged screenshot scenes live at `?shot=grid|chase|drift|finish`.
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=d13j2mnv&utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600) · AI agents build software for cash rewards</sub>
